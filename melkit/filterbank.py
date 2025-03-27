@@ -53,16 +53,17 @@ def mel_filterbank(
     mel_points = np.linspace(low_mel, high_mel, n_filters + 2)
     hz_points = mel_to_hz(mel_points)
 
-    # 映射到 FFT 频点下标。
-    bins = np.floor((n_fft + 1) * hz_points / sample_rate).astype(int)
+    # 每个频点下标（FFT bin）对应的实际频率。
+    bin_freqs = np.linspace(0.0, sample_rate / 2.0, n_bins)
 
-    fbank = np.zeros((n_filters, n_bins), dtype=np.float64)
-    for m in range(1, n_filters + 1):
-        left, center, right = bins[m - 1], bins[m], bins[m + 1]
-        for k in range(left, center):
-            if 0 <= k < n_bins and center != left:
-                fbank[m - 1, k] = (k - left) / (center - left)
-        for k in range(center, right):
-            if 0 <= k < n_bins and right != center:
-                fbank[m - 1, k] = (right - k) / (right - center)
+    # 相邻三点 (left, center, right) 确定一个三角形。用广播一次性算出所有滤波器：
+    # 左边沿线性上升、右边沿线性下降，再取二者较小值并裁剪到非负。
+    left = hz_points[:-2, None]
+    center = hz_points[1:-1, None]
+    right = hz_points[2:, None]
+    freqs = bin_freqs[None, :]
+
+    rising = (freqs - left) / (center - left)
+    falling = (right - freqs) / (right - center)
+    fbank = np.clip(np.minimum(rising, falling), 0.0, None)
     return fbank
