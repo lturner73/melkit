@@ -18,6 +18,20 @@ from ..preprocessing import WindowType
 from .mel import log_mel_spectrogram
 
 
+def _lifter(cepstra: NDArray[np.float64], lifter: int) -> NDArray[np.float64]:
+    """对倒谱系数做正弦提升（sinusoidal liftering）。
+
+    经典的 HTK 提升器会放大高阶系数，一定程度上抵消它们数值偏小的问题：
+
+        w[n] = 1 + (L / 2) * sin(pi * n / L)
+    """
+    if lifter <= 0:
+        return cepstra
+    n = np.arange(cepstra.shape[1])
+    weights = 1.0 + (lifter / 2.0) * np.sin(np.pi * n / lifter)
+    return cepstra * weights
+
+
 def mfcc(
     signal: NDArray[np.float64],
     sample_rate: int = 16000,
@@ -28,6 +42,7 @@ def mfcc(
     n_fft: int = 512,
     window: WindowType = "hamming",
     pre_emph: float = 0.97,
+    lifter: int = 0,
 ) -> NDArray[np.float64]:
     """提取 MFCC，返回形状 ``(num_frames, n_mfcc)``。
 
@@ -41,6 +56,7 @@ def mfcc(
         n_fft: FFT 点数。
         window: 窗类型。
         pre_emph: 预加重系数。
+        lifter: 倒谱提升系数，``0`` 表示不做提升。
     """
     log_mel = log_mel_spectrogram(
         signal,
@@ -54,4 +70,5 @@ def mfcc(
     )
     # 对每一帧（axis=1，即梅尔维度）做正交归一化的 DCT-II，再取前 n_mfcc 维。
     cepstra: NDArray[np.float64] = dct(log_mel, type=2, axis=1, norm="ortho")
-    return cepstra[:, :n_mfcc]
+    cepstra = cepstra[:, :n_mfcc]
+    return _lifter(cepstra, lifter)
