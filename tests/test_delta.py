@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from melkit.features.delta import delta, delta_delta
 from melkit.exceptions import ParameterError
+from melkit.features.delta import delta, delta_delta
 
 
 def test_delta_shape_matches_input() -> None:

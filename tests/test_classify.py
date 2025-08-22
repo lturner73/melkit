@@ -19,7 +19,7 @@ def _make_dataset(sr: int = 16000):
     signals = []
     labels = []
     rng = np.random.default_rng(0)
-    for i in range(6):
+    for _ in range(6):
         # 略微扰动频率，制造类内差异。
         freq = 220.0 + rng.uniform(-10, 10)
         signals.append(sine(freq, duration=0.4, sample_rate=sr))
