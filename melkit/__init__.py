@@ -17,7 +17,7 @@ from .converters import hz_to_mel, mel_to_hz
 from .features.delta import delta, delta_delta
 from .features.mel import log_mel_spectrogram, mel_spectrogram
 from .features.mfcc import mfcc
-from .features.stats import mean_std_pool
+from .features.pooling import mean_std_pool
 from .filterbank import mel_filterbank
 from .preprocessing import frame_signal, get_window, pre_emphasis
 from .signals import chirp, chord, sine, white_noise
