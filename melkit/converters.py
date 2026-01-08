@@ -28,6 +28,8 @@ def hz_to_mel(hz: ArrayLike) -> NDArray[np.float64]:
         对应的梅尔值（float64 数组）。
     """
     hz_arr = np.asarray(hz, dtype=np.float64)
+    if np.any(hz_arr < 0):
+        raise ValueError("频率不能为负")
     return _MEL_SCALE * np.log10(1.0 + hz_arr / _MEL_BREAK)
 
 
