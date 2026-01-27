@@ -42,6 +42,8 @@ def mel_filterbank(
         raise ParameterError("n_filters 必须为正整数")
     if high_freq is None:
         high_freq = sample_rate / 2.0
+    if high_freq > sample_rate / 2.0:
+        raise ParameterError("high_freq 不能超过奈奎斯特频率 sample_rate / 2")
     if not 0.0 <= low_freq < high_freq:
         raise ParameterError("需满足 0 <= low_freq < high_freq")
 
