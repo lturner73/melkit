@@ -22,9 +22,7 @@ def _get_plt() -> Any:
     try:
         import matplotlib.pyplot as plt
     except ImportError as exc:  # pragma: no cover - 仅在缺依赖时触发
-        raise MelkitError(
-            "可视化功能需要 matplotlib，请先安装：pip install 'melkit[viz]'"
-        ) from exc
+        raise MelkitError("可视化功能需要 matplotlib，请先安装：pip install 'melkit[viz]'") from exc
     return plt
 
 
