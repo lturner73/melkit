@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "melkit"
-version = "0.1.0"
+version = "0.2.0"
 description = "声音特征与分类入门工具包：MFCC / 梅尔谱特征提取、简单分类与可视化"
 readme = "README.md"
 requires-python = ">=3.9"
