@@ -18,7 +18,7 @@ from numpy.typing import NDArray
 from .exceptions import MelkitError
 from .features.delta import delta
 from .features.mfcc import mfcc
-from .features.stats import mean_std_pool
+from .features.pooling import mean_std_pool
 
 
 def _require_sklearn() -> Any:
