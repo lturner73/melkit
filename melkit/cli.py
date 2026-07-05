@@ -46,15 +46,15 @@ def _cmd_visualize(args: argparse.Namespace) -> int:
     import matplotlib.pyplot as plt
 
     kind = args.kind
-    _, ax = plt.subplots(figsize=(8, 4))
+    fig, ax = plt.subplots(figsize=(8, 4))
     if kind == "waveform":
         viz.plot_waveform(signal, sample_rate=sr, ax=ax)
     elif kind == "mel":
         viz.plot_mel_spectrogram(signal, sample_rate=sr, ax=ax)
     else:
         viz.plot_mfcc(signal, sample_rate=sr, ax=ax)
-    ax.figure.tight_layout()
-    ax.figure.savefig(args.output, dpi=120)
+    fig.tight_layout()
+    fig.savefig(args.output, dpi=120)
     print(f"已保存 {kind} 图到 {args.output}")
     return 0
 
