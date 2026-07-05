@@ -19,7 +19,7 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio :: Analysis",
 ]
 dependencies = [
-    "numpy>=1.21",
+    "numpy>=2.2.6",
     "scipy>=1.7",
 ]
 
