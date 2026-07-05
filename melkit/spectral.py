@@ -73,4 +73,5 @@ def power_spectrum(
         window=window,
         pre_emph=pre_emph,
     )
-    return (np.abs(spec) ** 2) / n_fft
+    # 直接用 X * conj(X) 取实部得到 |X|^2，省去 np.abs 里隐含的开方。
+    return (spec * np.conj(spec)).real / n_fft
