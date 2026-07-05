@@ -39,5 +39,8 @@ dev = [
 Homepage = "https://github.com/lturner73/melkit"
 Repository = "https://github.com/lturner73/melkit"
 
+[project.scripts]
+melkit = "melkit.cli:main"
+
 [tool.setuptools.packages.find]
 include = ["melkit*"]
