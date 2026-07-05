@@ -9,10 +9,14 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 import numpy as np
 from numpy.typing import NDArray
 
 from .exceptions import ParameterError
+
+WindowType = Literal["hamming", "hanning", "blackman", "rect"]
 
 
 def pre_emphasis(signal: NDArray[np.float64], coeff: float = 0.97) -> NDArray[np.float64]:
@@ -34,3 +38,27 @@ def pre_emphasis(signal: NDArray[np.float64], coeff: float = 0.97) -> NDArray[np
     emphasized[0] = signal[0]
     emphasized[1:] = signal[1:] - coeff * signal[:-1]
     return emphasized
+
+
+def get_window(window: WindowType, length: int) -> NDArray[np.float64]:
+    """返回指定类型、指定长度的窗函数。
+
+    Args:
+        window: 窗类型，支持 ``"hamming"`` / ``"hanning"`` / ``"blackman"`` /
+            ``"rect"``（矩形窗，即不加窗）。
+        length: 窗长（样本数）。
+
+    Returns:
+        长度为 ``length`` 的一维窗数组。
+    """
+    if length <= 0:
+        raise ParameterError("窗长必须为正整数")
+    if window == "hamming":
+        return np.hamming(length)
+    if window == "hanning":
+        return np.hanning(length)
+    if window == "blackman":
+        return np.blackman(length)
+    if window == "rect":
+        return np.ones(length, dtype=np.float64)
+    raise ParameterError(f"未知的窗类型：{window!r}")
