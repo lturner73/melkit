@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "melkit"
+version = "0.1.0"
+description = "声音特征与分类入门工具包：MFCC / 梅尔谱特征提取、简单分类与可视化"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "lturner73" }]
+keywords = ["audio", "mfcc", "mel-spectrogram", "feature-extraction", "education"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+]
+dependencies = [
+    "numpy>=1.21",
+    "scipy>=1.7",
+]
+
+[project.optional-dependencies]
+viz = ["matplotlib>=3.4"]
+classify = ["scikit-learn>=1.0"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    "mypy>=1.5",
+    "matplotlib>=3.4",
+    "scikit-learn>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/lturner73/melkit"
+Repository = "https://github.com/lturner73/melkit"
+
+[tool.setuptools.packages.find]
+include = ["melkit*"]
