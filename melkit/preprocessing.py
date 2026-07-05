@@ -62,3 +62,42 @@ def get_window(window: WindowType, length: int) -> NDArray[np.float64]:
     if window == "rect":
         return np.ones(length, dtype=np.float64)
     raise ParameterError(f"未知的窗类型：{window!r}")
+
+
+def frame_signal(
+    signal: NDArray[np.float64],
+    frame_length: int,
+    hop_length: int,
+) -> NDArray[np.float64]:
+    """把一维信号切成有重叠的短帧。
+
+    末尾不足一帧的采样点会被丢弃（不做补零），这样输出的每一帧都是完整的。
+
+    这里用 numpy 的 stride 技巧（:func:`numpy.lib.stride_tricks.as_strided`）
+    构造一个“重叠视图”，避免真正复制数据；随后 ``.copy()`` 一份返回，防止
+    后续加窗等原地操作破坏原始信号。
+
+    Args:
+        signal: 一维输入波形。
+        frame_length: 每帧长度（样本数）。
+        hop_length: 相邻帧起点的间隔（样本数）。
+
+    Returns:
+        形状为 ``(num_frames, frame_length)`` 的二维数组。
+    """
+    signal = np.asarray(signal, dtype=np.float64)
+    if signal.ndim != 1:
+        raise ParameterError("frame_signal 只接受一维信号")
+    if frame_length <= 0 or hop_length <= 0:
+        raise ParameterError("frame_length 与 hop_length 都必须为正整数")
+    if frame_length > signal.size:
+        raise ParameterError("frame_length 不能超过信号长度")
+
+    num_frames = 1 + (signal.size - frame_length) // hop_length
+    stride = signal.strides[0]
+    frames = np.lib.stride_tricks.as_strided(
+        signal,
+        shape=(num_frames, frame_length),
+        strides=(hop_length * stride, stride),
+    )
+    return frames.copy()
