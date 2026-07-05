@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from melkit.features.stats import mean_std_pool
 from melkit.exceptions import ParameterError
+from melkit.features.stats import mean_std_pool
 
 
 def test_pool_output_length() -> None:
