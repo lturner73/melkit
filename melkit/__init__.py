@@ -23,7 +23,7 @@ from .preprocessing import frame_signal, get_window, pre_emphasis
 from .signals import chirp, chord, sine, white_noise
 from .spectral import power_spectrum, stft
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
