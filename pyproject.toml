@@ -20,7 +20,7 @@ classifiers = [
 ]
 dependencies = [
     "numpy>=1.21",
-    "scipy>=1.7",
+    "scipy>=1.15.3",
 ]
 
 [project.optional-dependencies]
